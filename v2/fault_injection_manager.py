@@ -28,10 +28,10 @@ class FaultInjectionManager:
         loader: DataLoader,
         clean_output: torch.Tensor,
         injectable_modules: List[Union[Module, List[Module]]] = None,
-        log_directory = "log/{network_name}/batch_{batch_size}",
-        faulty_output_directory = "./output/faulty_output",
-        fi_analysis_path = "./output/fi_analysis",
-        clean_output_folder = "./output/clean_output"
+        log_directory="log/{network_name}/batch_{batch_size}",
+        faulty_output_directory="./output/faulty_output",
+        fi_analysis_path="./output/fi_analysis",
+        clean_output_folder="./output/clean_output",
     ):
         self.network = network
         self.network_name = network_name
@@ -42,13 +42,15 @@ class FaultInjectionManager:
         self.faulty_output = list()
 
         # The folder used for the logg
-        self.__log_folder = log_directory.format(network_name = self.network_name, batch_size=self.loader.batch_size)
+        self.__log_folder = log_directory.format(
+            network_name=self.network_name, batch_size=self.loader.batch_size
+        )
 
         # Batch size
         self.__batch_size = 32
 
         # The folder where to save the output
-        self.__faulty_output_folder = fautly_output_directory
+        self.__faulty_output_folder = faulty_output_directory
         self.__fi_analysis_path = fi_analysis_path
         self.__clean_output_folder = clean_output_folder
 
